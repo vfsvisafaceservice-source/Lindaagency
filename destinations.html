@@ -1,0 +1,24 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linda Agency — الوجهات</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="container"><div class="logo"><img src="logo.svg"><div><div class="brand">Linda Agency</div><div style="color:var(--muted);font-size:13px">الوجهات</div></div></div>
+<nav><a class="navlink" href="index.html">الرئيسية</a> <a class="navlink" href="umrah.html">العمرة</a> <a class="navlink" href="hajj.html">الحج</a> <a class="navlink" href="destinations.html">الوجهات</a> <a class="navlink" href="services.html">الخدمات</a> <a class="navlink" href="contact.html">اتصل بنا</a></nav></header>
+<main class="container">
+<section class="fade-up"><h1>الوجهات السياحية</h1><div class="offers" id="allDest"></div></section>
+<footer style="margin-top:28px;text-align:center;color:var(--muted)">© 2025 Linda Agency</footer>
+</main>
+<script src="shared.js"></script>
+<script>
+const allDest = [
+  {name:'اسطنبول', img:'https://media.giphy.com/media/3o7aD2saalBwwftBIY/giphy.gif', desc:'سحر اسطنبول'},
+  {name:'دبي', img:'https://media.giphy.com/media/l0HlQ7LRal2Jp6hX6/giphy.gif', desc:'رفاهية دبي'},
+  {name:'الجزائر', img:'https://media.giphy.com/media/3oEjI6SIIHBdRxXI40/giphy.gif', desc:'جمال الجزائر'}
+];
+function renderAllDest(){const grid=document.getElementById('allDest');allDest.forEach(d=>{const el=document.createElement('div');el.className='offer-card fade-up';el.innerHTML='<img src="'+d.img+'" alt="'+d.name+'"><div class="offer-body"><h4>'+d.name+'</h4><p style="color:var(--muted)">'+d.desc+'</p><div style="margin-top:8px"><a class="btn" href="services.html">احجز</a></div></div>';grid.appendChild(el);});}renderAllDest();
+</script>
+</body>
+</html>

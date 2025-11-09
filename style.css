@@ -1,0 +1,38 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap');
+:root{
+  --bg1:#fffafc; --bg2:#fffefb; --accent:#c77d6d; --gold:#d4af37; --muted:#5f666a; --card:#fff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:'Tajawal',sans-serif;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:#082628}
+a{color:var(--accent);text-decoration:none}
+.container{max-width:1100px;margin:0 auto;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+.logo{display:flex;gap:12px;align-items:center}
+.logo img{width:68px;height:68px;object-fit:cover;border-radius:10px;background:#fff;border:1px solid rgba(0,0,0,0.04)}
+.brand{font-weight:700;font-size:20px}
+nav{display:flex;gap:10px;align-items:center}
+.navlink{padding:8px 12px;border-radius:8px;color:#123;transition:all .18s}
+.navlink:hover{background:rgba(199,125,109,0.08)}
+
+/* hero with autoplay video */
+.hero-video-wrap{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.08);height:320px}
+.hero-video-wrap video{width:100%;height:100%;object-fit:cover;display:block}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.18),rgba(0,0,0,0.28));display:flex;align-items:center;justify-content:space-between;padding:22px;color:#fff}
+.hero-text{max-width:60%}
+.hero-text h1{margin:0;font-size:28px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* animated gif cards */
+.offers{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.offer-card{min-width:260px;border-radius:12px;overflow:hidden;background:var(--card);box-shadow:0 8px 30px rgba(0,0,0,0.06)}
+.offer-card img{width:100%;height:160px;object-fit:cover;display:block}
+.offer-body{padding:12px}
+.offer-price{font-weight:800;color:var(--accent);margin-top:8px}
+
+/* audio control */
+.audio-control{position:fixed;left:18px;bottom:18px;background:rgba(255,255,255,0.9);padding:8px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,0.12);display:flex;gap:8px;align-items:center}
+.audio-control button{border:none;background:transparent;cursor:pointer;font-weight:700;padding:6px;border-radius:6px}
+
+/* responsive */
+@media (max-width:900px){.hero-text h1{font-size:20px}.hero-overlay{flex-direction:column;align-items:flex-start}}

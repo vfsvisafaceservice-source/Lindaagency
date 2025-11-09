@@ -1,0 +1,100 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linda Agency — الرئيسية</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="container">
+  <div class="logo">
+    <img src="logo.svg" alt="شعار Linda Agency">
+    <div>
+      <div class="brand">Linda Agency</div>
+      <div style="color:var(--muted);font-size:13px">وكالة رحلات متخصصة في العمرة والحج</div>
+    </div>
+  </div>
+  <nav>
+    <a class="navlink" href="index.html">الرئيسية</a>
+    <a class="navlink" href="umrah.html">العمرة</a>
+    <a class="navlink" href="hajj.html">الحج</a>
+    <a class="navlink" href="destinations.html">الوجهات</a>
+    <a class="navlink" href="services.html">الخدمات</a>
+    <a class="navlink" href="contact.html">اتصل بنا</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero-video-wrap">
+    <!-- autoplay muted playsinline to ensure video plays on mobile; we overlay music separately -->
+    <video autoplay muted loop playsinline src="https://cdn.coverr.co/videos/coverr-flying-over-clouds-1548?token=eyJhbGciOiJIUzI1NiJ9"></video>
+    <div class="hero-overlay">
+      <div class="hero-text">
+        <h1>نرافقكم في رحلات العمر براحة وطمأنينة</h1>
+        <p style="margin-top:8px">باقات عمرة وحج متكاملة — حجز فنادق، تذاكر طيران، ومرافقة دينية متاحة.</p>
+        <div class="hero-actions">
+          <a class="btn" href="umrah.html">عروض العمرة</a>
+          <a class="btn" href="hajj.html">عروض الحج</a>
+          <a class="btn" href="destinations.html">الوجهات السياحية</a>
+        </div>
+      </div>
+      <div style="text-align:center;color:#fff">
+        <div style="background:rgba(255,255,255,0.12);padding:12px;border-radius:10px">للتواصل: <br><strong>Ibtihalzaimeche@gmail.com</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin-top:18px">
+    <h2>عروض مميزة (عمرة وحج)</h2>
+    <div class="offers" id="offersPreview"></div>
+  </section>
+
+  <section style="margin-top:18px">
+    <h2>الوجهات السياحية</h2>
+    <div class="offers" id="destPreview"></div>
+  </section>
+
+  <footer style="margin-top:28px;text-align:center;color:var(--muted)">© 2025 Linda Agency</footer>
+</main>
+
+<!-- background music (user may need to interact to allow autoplay on some browsers) -->
+<audio id="bgAudio" loop src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_bed1e5f1f6.mp3?filename=calm-background-11072.mp3" autoplay></audio>
+<div class="audio-control" role="region" aria-label="ضوابط الصوت">
+  <button id="audioBtn" onclick="toggleAudio()">كتم</button>
+  <button id="muteBtn" onclick="muteAudio()">كتم</button>
+  <div style="font-size:12px;color:var(--muted)">موسيقى خلفية (يمكن كتمها)</div>
+</div>
+
+<script src="shared.js"></script>
+<script>
+const offers = [
+  {id:'umrah-basic', title:'باقة عمرة اقتصادية', img:'https://media.giphy.com/media/3o6Zt6ML6BklcajjsA/giphy.gif', desc:'إقامة 3 نجوم، نقل مكوكي، تأشيرة', price:'60,000 دج'},
+  {id:'umrah-premium', title:'باقة عمرة مريحة', img:'https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif', desc:'فندق 4 نجوم، مرشد، ونقل خاص', price:'120,000 دج'},
+  {id:'hajj-standard', title:'باقة حج منظمة', img:'https://media.giphy.com/media/26FPqut4wSlWc2lW0/giphy.gif', desc:'خدمات كاملة للحج مع مرافقة إدارية', price:'350,000 دج'}
+];
+const destinations = [
+  {name:'اسطنبول', img:'https://media.giphy.com/media/3o7aD2saalBwwftBIY/giphy.gif'},
+  {name:'دبي', img:'https://media.giphy.com/media/l0HlQ7LRal2Jp6hX6/giphy.gif'},
+  {name:'الجزائر', img:'https://media.giphy.com/media/3oEjI6SIIHBdRxXI40/giphy.gif'}
+];
+
+function renderPreview(){
+  const offersGrid = document.getElementById('offersPreview');
+  offers.forEach(o=>{
+    const el = document.createElement('div'); el.className = 'offer-card fade-up';
+    el.innerHTML = '<img src="'+o.img+'" alt="'+o.title+'"><div class="offer-body"><h4>'+o.title+'</h4><p style="color:var(--muted)">'+o.desc+'</p><div class="offer-price">'+o.price+'</div><div style="margin-top:8px"><a class="btn" href="umrah.html">تفاصيل</a></div></div>';
+    offersGrid.appendChild(el);
+  });
+  const destGrid = document.getElementById('destPreview');
+  destinations.forEach(d=>{
+    const el = document.createElement('div'); el.className='offer-card fade-up';
+    el.innerHTML = '<img src="'+d.img+'" alt="'+d.name+'"><div class="offer-body"><h4>'+d.name+'</h4><div style="margin-top:8px"><a class="btn" href="destinations.html">شاهد</a></div></div>';
+    destGrid.appendChild(el);
+  });
+}
+renderPreview();
+</script>
+</body>
+</html>
